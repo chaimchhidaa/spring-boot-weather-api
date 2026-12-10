@@ -17,6 +17,18 @@ weather information for a given city.
 - Input validation
 - Custom exception handling
 - Global exception handler
+- Separation of service interface and implementation
+- Environment configuration using Spring Profiles
+- Mock service for testing environments
+
+
+## Architecture
+* The application uses a service interface to separate the controller
+from the external API implementation.
+- WeatherService: defines the weather service operations.
+- OpenMeteoWeatherService: retrieves real weather data from Open-Meteo.
+- MockWeatherService: provides simulated weather data for testing.
+*The WeatherController depends on the WeatherService interface through constructor injection.
 
 ## Endpoint
 

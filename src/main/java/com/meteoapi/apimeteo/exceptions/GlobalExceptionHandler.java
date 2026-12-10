@@ -2,6 +2,7 @@ package com.meteoapi.apimeteo.exceptions;
 
 
 import com.meteoapi.apimeteo.dtos.ErrorResponse;
+import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -44,5 +45,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(WeatherServiceInvalidResponseException.class)
     public ResponseEntity<ErrorResponse> handleWeatherServiceInvalidResponseException(WeatherServiceInvalidResponseException weatherServiceInvalidResponseException) {
         return buildErrorResponse(HttpStatus.SERVICE_UNAVAILABLE,weatherServiceInvalidResponseException.getMessage());
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<ErrorResponse> handleConstraintViolation(
+            ConstraintViolationException ex) {
+
+        return ResponseEntity.badRequest()
+                .body(new ErrorResponse(ex.getMessage(), 400));
     }
 }
